@@ -1,0 +1,41 @@
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+/**
+
+
+traget is returning two sums in which the values are the target basicallly returning the index 
+
+// the primitive way 2D array 
+for(int i = 0; i< nums.length; i++){
+    for(int j = i+1; j < nums.length; j++){
+        if(nums[i]+ nums[j] == target)
+        return new int[] {i,j};
+    }
+}
+return new int[]{};
+    }
+
+**/
+
+        
+    
+    // using hash map 
+
+    HashMap<Integer,Integer> map = new HashMap<>();
+    for(int i = 0; i < nums.length; i++){
+        int needed = target - nums[i];
+
+
+
+        if(map.containsKey(needed)){
+            return new int[]{map.get(needed), i};
+        }
+        map.put(nums[i],i);
+    }
+    return new int[]{};
+
+
+
+
+
+}}
